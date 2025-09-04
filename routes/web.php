@@ -3,6 +3,7 @@
 use App\Exports\RekapRapatExport;
 use App\Http\Controllers\AbsensiController;
 use App\Http\Controllers\Admin\RapatController;
+use App\Http\Controllers\Auth\RegisteredUserController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
@@ -14,6 +15,9 @@ Route::middleware(['auth', 'verified'])->group(function () {
     })->name('dashboard');
 
     Route::prefix('admin')->name('admin.')->group(function () {
+        Route::get('register', [RegisteredUserController::class, 'create'])
+            ->name('register');
+        Route::post('register', [RegisteredUserController::class, 'store']);
         Route::resource('rapat', RapatController::class)->only(['index', 'create', 'store', 'edit', 'update', 'destroy']);
         Route::patch('/rapat/{rapat}/toggle-status', [RapatController::class, 'toggleStatus'])->name('rapat.toggleStatus');
         Route::get('/rapat/{rapat}/export', [RapatController::class, 'export'])->name('rapat.export');

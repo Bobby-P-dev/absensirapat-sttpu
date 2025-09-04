@@ -19,6 +19,10 @@
                     <x-nav-link :href="route('admin.rapat.index')" :active="request()->routeIs('admin.rapat.*')">
                         {{ __('Manajemen Rapat') }}
                     </x-nav-link>
+
+                    <x-nav-link :href="route('admin.register')" :active="request()->routeIs('admin.register')">
+                        {{ __('Daftar') }}
+                    </x-nav-link>
                 </div>
             </div>
 
@@ -76,6 +80,9 @@
             </x-responsive-nav-link>
             <x-responsive-nav-link :href="route('admin.rapat.index')" :active="request()->routeIs('admin.rapat.*')">
                 {{ __('Manajemen Rapat') }}
+            </x-responsive-nav-link>
+            <x-responsive-nav-link :href="route('admin.register')" :active="request()->routeIs('admin.register')">
+                {{ __('Daftar') }}
             </x-responsive-nav-link>
         </div>
 
