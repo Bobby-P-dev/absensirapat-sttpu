@@ -22,9 +22,11 @@ class StoreAbsensiRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'rapat_id' => 'required|exists:rapat,id',
+            'acara_id' => 'required|exists:acara,id',
             'nama_peserta' => 'required|string|max:255',
             'divisi' => 'required|string|max:255',
+            'email' => 'required|email|max:255',
+            'nomor_telepon' => 'required|string|max:20',
             'tanda_tangan' => 'required|string',
         ];
     }

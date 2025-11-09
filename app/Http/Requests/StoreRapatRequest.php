@@ -22,10 +22,10 @@ class StoreRapatRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'nama_rapat' => 'required|string|max:255',
+            'nama_acara' => 'required|string|max:255',
             'divisi_penyelenggara' => 'required|string|max:255',
-            'ruang_rapat' => 'required|string|max:255',
-            'waktu_rapat' => 'required|date',
+            'ruang_acara' => 'required|string|max:255',
+            'waktu_acara' => 'required|date',
             'status' => 'required|in:aktif,nonaktif',
         ];
     }

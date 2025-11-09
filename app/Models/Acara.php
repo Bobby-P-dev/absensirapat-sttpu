@@ -5,21 +5,21 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
-class Rapat extends Model
+class Acara extends Model
 {
     use HasFactory;
 
-    protected $table = 'rapat';
+    protected $table = 'acara';
     protected $fillable = [
-        'nama_rapat',
+        'nama_acara',
         'divisi_penyelenggara',
-        'ruang_rapat',
-        'waktu_rapat',
+        'ruang_acara',
+        'waktu_acara',
         'status',
     ];
 
     protected $casts = [
-        'waktu_rapat' => 'datetime', // <-- TAMBAHKAN INI
+        'waktu_acara' => 'datetime', // <-- TAMBAHKAN INI
     ];
     public function absensi()
     {

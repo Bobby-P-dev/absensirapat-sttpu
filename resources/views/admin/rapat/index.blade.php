@@ -1,7 +1,7 @@
 <x-app-layout>
     <x-slot name="header">
         <h2 class="font-semibold text-xl text-gray-800 dark:text-gray-200 leading-tight">
-            {{ __('Manajemen Rapat') }}
+            {{ __('Manajemen Absen') }}
         </h2>
     </x-slot>
 
@@ -17,7 +17,7 @@
             {{-- Input Search --}}
             <input type="text"
                 class="block w-full p-2 ps-10 text-sm text-gray-900 border border-gray-300 rounded-full bg-white focus:ring-blue-500 focus:border-blue-500"
-                placeholder="Cari Rapat...">
+                placeholder="Cari...">
         </div>
         <button x-data="" x-on:click.prevent="$dispatch('open-modal', 'create-rapat-modal')" class="border rounded-full px-4 py-2 flex items-center
         bg-indigo-500 hover:bg-indigo-700 text-white">
@@ -84,11 +84,11 @@
                         @forelse ($rapat as $item)
                         <tr class="bg-white border-b dark:bg-gray-800 dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-600">
                             <th scope="row" class="px-6 py-4 font-medium text-gray-900 whitespace-nowrap dark:text-white">
-                                {{ $item->nama_rapat }}
-                                <p class="text-xs font-normal text-gray-500">{{ $item->divisi_penyelenggara }} - {{ $item->ruang_rapat }}</p>
+                                {{ $item->nama_acara }}
+                                <p class="text-xs font-normal text-gray-500">{{ $item->divisi_penyelenggara }} - {{ $item->ruang_acara }}</p>
                             </th>
                             <td class="px-6 py-4">
-                                {{ \Carbon\Carbon::parse($item->waktu_rapat)->isoFormat('D MMM YYYY, HH:mm') }}
+                                {{ \Carbon\Carbon::parse($item->waktu_acara)->isoFormat('D MMM YYYY, HH:mm') }}
                             </td>
                             <td class="px-6 py-4" x-data="{ status: '{{ $item->status }}' }">
                                 {{-- Toggle Switch untuk Status --}}
@@ -134,7 +134,7 @@
                                     @method('patch')
 
                                     <h2 class="text-lg font-medium text-gray-900">
-                                        Edit Rapat: {{ $item->nama_rapat }}
+                                        Edit Rapat: {{ $item->nama_acara }}
                                     </h2>
 
                                     {{-- Ganti 'rapat-edit' menjadi '_form' yang lebih reusable --}}
@@ -166,11 +166,11 @@
                                     @method('delete')
 
                                     <h2 class="text-lg font-medium text-gray-900">
-                                        Apakah Anda yakin ingin menghapus rapat ini?
+                                        Apakah Anda yakin ingin menghapus data ini?
                                     </h2>
 
                                     <p class="mt-1 text-sm text-gray-600">
-                                        Sekali data rapat <span class="font-bold">"{{ $item->nama_rapat }}"</span> dihapus, semua data absensi yang terkait juga akan ikut terhapus. Aksi ini tidak dapat dibatalkan.
+                                        Sekali data rapat <span class="font-bold">"{{ $item->nama_acara }}"</span> dihapus, semua data absensi yang terkait juga akan ikut terhapus. Aksi ini tidak dapat dibatalkan.
                                     </p>
 
                                     <div class="mt-6 flex justify-end">
@@ -179,7 +179,7 @@
                                         </x-secondary-button>
 
                                         <x-danger-button class="ms-3">
-                                            Ya, Hapus Rapat
+                                            Ya, Hapus
                                         </x-danger-button>
                                     </div>
                                 </form>
@@ -188,7 +188,7 @@
                             {{-- TAMPILAN JIKA DATA KOSONG --}}
                             <tr class="bg-white border-b dark:bg-gray-800">
                                 <td colspan="4" class="px-6 py-4 text-center text-gray-500">
-                                    Belum ada data rapat.
+                                    Belum ada data acara.
                                 </td>
                             </tr>
                             @endforelse

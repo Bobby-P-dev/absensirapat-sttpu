@@ -3,7 +3,6 @@
 
     <x-auth-session-status class="mb-4" :status="session('status')" />
 
-    {{-- Kode form Anda di sini tidak perlu diubah --}}
     <form method="POST" action="{{ route('login') }}">
         @csrf
 
@@ -33,5 +32,4 @@
         </div>
     </form>
 
-    {{-- Ganti </x-in-layout> menjadi </x-in-layout> --}}
 </x-in-layout>

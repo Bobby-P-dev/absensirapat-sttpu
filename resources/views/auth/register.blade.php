@@ -60,6 +60,16 @@
                     <x-input-error :messages="$errors->get('password_confirmation')" class="mt-2" />
                 </div>
 
+                <div class="mt-4">
+                    <label for="role">Role</label>
+                    <select name="role" id="role" class="block mt-1 w-full">
+                        <option value="">Pilih Role</option>
+                        @foreach ($roles as $role)
+                        <option value="{{ $role->name }}">{{ $role->name }}</option>
+                        @endforeach
+                    </select>
+                </div>
+
                 <div class="flex items-center justify-end mt-4">
                     <x-primary-button class="ms-4">
                         {{ __('Daftar') }}

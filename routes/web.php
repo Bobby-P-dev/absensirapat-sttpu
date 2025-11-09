@@ -29,6 +29,9 @@ Route::middleware(['auth', 'verified'])->group(function () {
 Route::get('/rapat/{rapat}/absen', [AbsensiController::class, 'create'])->name('absen.create');
 Route::post('/absen', [AbsensiController::class, 'store'])->name('absen.store');
 Route::get('/', [HomeController::class, 'index'])->name('home');
+Route::get('/404', function () {
+    abort(404);
+});
 
 //profil admin
 Route::get('/dashboard', function () {

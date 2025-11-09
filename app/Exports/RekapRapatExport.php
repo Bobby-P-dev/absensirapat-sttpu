@@ -3,6 +3,7 @@
 namespace App\Exports;
 
 use App\Models\Absensi;
+use App\Models\Acara;
 use App\Models\Rapat;
 use Maatwebsite\Excel\Concerns\FromCollection;
 use Maatwebsite\Excel\Concerns\WithDrawings;
@@ -16,8 +17,6 @@ use PhpOffice\PhpSpreadsheet\Style\Alignment;
 use PhpOffice\PhpSpreadsheet\Worksheet\Drawing;
 use PhpOffice\PhpSpreadsheet\Worksheet\Worksheet;
 
-// Kita tidak lagi butuh 'Storage'
-// use Illuminate\Support\Facades\Storage;
 
 class RekapRapatExport implements
     FromCollection,
@@ -28,14 +27,14 @@ class RekapRapatExport implements
     WithEvents,
     WithCustomStartCell
 {
-    protected Rapat $rapat;
+    protected Acara $rapat;
     protected $absensiData;
-    protected $tempFiles = []; // Untuk melacak file sementara
+    protected $tempFiles = [];
 
-    public function __construct(Rapat $rapat)
+    public function __construct(Acara $rapat)
     {
         $this->rapat = $rapat;
-        $this->absensiData = Absensi::where('rapat_id', $this->rapat->id)->get();
+        $this->absensiData = Absensi::where('acara_id', $this->rapat->id)->get();
     }
 
     public function collection()
@@ -55,6 +54,8 @@ class RekapRapatExport implements
             'Nama Peserta',
             'Divisi / Instansi',
             'Waktu Absen',
+            'Email',
+            'Nomor telepon',
             'Tanda Tangan',
         ];
     }
@@ -67,6 +68,8 @@ class RekapRapatExport implements
             $absensi->nama_peserta,
             $absensi->divisi,
             $absensi->created_at->isoFormat('D MMMM YYYY, HH:mm'),
+            $absensi->email,
+            $absensi->nomor_telepon,
             '',
         ];
     }
@@ -96,7 +99,7 @@ class RekapRapatExport implements
                 // 3. Gunakan path ke file temporer
                 $drawing->setPath($tempFilePath);
                 $drawing->setHeight(50);
-                $drawing->setCoordinates('E' . $rowNumber);
+                $drawing->setCoordinates('G' . $rowNumber);
 
                 $drawings[] = $drawing;
             }
@@ -107,7 +110,16 @@ class RekapRapatExport implements
 
     public function columnWidths(): array
     {
-        return ['A' => 5, 'B' => 35, 'C' => 30, 'D' => 25, 'E' => 40];
+        // PERBAIKAN: Menambahkan lebar untuk 7 kolom (A-G)
+        return [
+            'A' => 5,   // No
+            'B' => 35,  // Nama
+            'C' => 30,  // Divisi
+            'D' => 25,  // Waktu Absen
+            'E' => 30,  // Email
+            'F' => 25,  // Nomor Telepon
+            'G' => 40,  // Tanda Tangan
+        ];
     }
 
     public function styles(Worksheet $sheet)
@@ -135,8 +147,8 @@ class RekapRapatExport implements
             AfterSheet::class => function (AfterSheet $event) {
                 $sheet = $event->sheet->getDelegate();
 
-                $sheet->mergeCells('A1:E2');
-                $sheet->setCellValue('A1', 'Daftar Hadir Rapat: ' . $this->rapat->nama_rapat); // Menggunakan nama_rapat
+                $sheet->mergeCells('A1:G2');
+                $sheet->setCellValue('A1', 'Daftar Hadir ' . $this->rapat->nama_acara); // Menggunakan nama_rapat
 
                 // 2. Styling Judul
                 $sheet->getStyle('A1')->getFont()->setBold(true)->setSize(16);
@@ -145,6 +157,8 @@ class RekapRapatExport implements
 
                 // 3. Styling Header Kolom (sekarang di baris 3)
                 $sheet->getStyle('3')->getFont()->setBold(true);
+                $sheet->getStyle('3')->getAlignment()->setHorizontal(Alignment::HORIZONTAL_CENTER);
+                $sheet->getStyle('4')->getAlignment()->setHorizontal(Alignment::HORIZONTAL_CENTER);
 
                 // 4. Atur tinggi baris & nomor urut untuk data (sekarang mulai dari baris 4)
                 $totalRows = $this->absensiData->count() + 3; // +3 karena header di baris 3

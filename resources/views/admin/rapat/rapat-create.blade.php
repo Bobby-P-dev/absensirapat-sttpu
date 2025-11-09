@@ -9,38 +9,65 @@
 </div>
 @endif
 
-{{-- PERUBAHAN UTAMA: Ganti 'space-y-6' menjadi 'grid' --}}
 <div class="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-6">
 
     <div>
-        <x-input-label for="nama_rapat" value="Judul Rapat" />
-        <x-text-input id="nama_rapat" name="nama_rapat" type="text" class="mt-1 block w-full" :value="old('nama_rapat', $rapat->nama_rapat ?? '')" required />
-        <x-input-error class="mt-2" :messages="$errors->get('nama_rapat')" />
+        {{-- Ini sudah benar --}}
+        <x-input-label for="nama_acara" value="Judul Acara" />
+        <x-text-input
+            id="nama_acara"
+            name="nama_acara"
+            type="text"
+            class="mt-1 block w-full"
+            :value="old('nama_acara', $acara->nama_acara ?? '')"
+            required />
+        <x-input-error class="mt-2" :messages="$errors->get('nama_acara')" />
     </div>
 
     <div>
+        {{-- Ini sudah benar --}}
         <x-input-label for="divisi_penyelenggara" value="Divisi Penyelenggara" />
-        <x-text-input id="divisi_penyelenggara" name="divisi_penyelenggara" type="text" class="mt-1 block w-full" :value="old('divisi_penyelenggara', $rapat->divisi_penyelenggara ?? '')" required />
+        <x-text-input
+            id="divisi_penyelenggara"
+            name="divisi_penyelenggara"
+            type="text"
+            class="mt-1 block w-full"
+            :value="old('divisi_penyelenggara', $acara->divisi_penyelenggara ?? '')"
+            required />
         <x-input-error class="mt-2" :messages="$errors->get('divisi_penyelenggara')" />
     </div>
 
     <div>
-        <x-input-label for="ruang_rapat" value="Ruang Rapat" />
-        <x-text-input id="ruang_rapat" name="ruang_rapat" type="text" class="mt-1 block w-full" :value="old('ruang_rapat', $rapat->ruang_rapat ?? '')" required />
-        <x-input-error class="mt-2" :messages="$errors->get('ruang_rapat')" />
+        {{-- DIUBAH TOTAL --}}
+        <x-input-label for="ruang_acara" value="Ruang Acara" />
+        <x-text-input
+            id="ruang_acara"
+            name="ruang_acara"
+            type="text"
+            class="mt-1 block w-full"
+            :value="old('ruang_acara', $acara->ruang_acara ?? '')" /> {{-- required saya hapus jika ini nullable --}}
+        <x-input-error class="mt-2" :messages="$errors->get('ruang_acara')" />
     </div>
 
     <div>
-        <x-input-label for="waktu_rapat" value="Waktu Rapat" />
-        <x-text-input id="waktu_rapat" name="waktu_rapat" type="datetime-local" class="mt-1 block w-full" :value="old('waktu_rapat', $rapat->waktu_rapat ?? '')" required />
-        <x-input-error class="mt-2" :messages="$errors->get('waktu_rapat')" />
+        {{-- DIUBAH TOTAL --}}
+        <x-input-label for="waktu_acara" value="Waktu Acara" />
+        <x-text-input
+            id="waktu_acara"
+            name="waktu_acara"
+            type="datetime-local"
+            class="mt-1 block w-full"
+            :value="old('waktu_acara', $acara->waktu_acara ?? '')"
+            required />
+        <x-input-error class="mt-2" :messages="$errors->get('waktu_acara')" />
     </div>
 
     <div>
+        {{-- Ini sudah benar --}}
         <x-input-label for="status" value="Status" />
         <select id="status" name="status" class="block w-full mt-1 rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500" required>
-            <option value="aktif" @selected(old('status', $rapat->status ?? '') == 'aktif')>Aktif</option>
-            <option value="nonaktif" @selected(old('status', $rapat->status ?? '') == 'nonaktif')>Nonaktif</option>
+            <option value="aktif" @selected(old('status', $acara->status ?? '') == 'aktif')>Aktif</option>
+            <option value="nonaktif" @selected(old('status', $acara->status ?? '') == 'nonaktif')>Nonaktif</option>
         </select>
         <x-input-error class="mt-2" :messages="$errors->get('status')" />
     </div>

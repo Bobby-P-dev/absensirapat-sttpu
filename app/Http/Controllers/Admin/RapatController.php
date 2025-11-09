@@ -7,6 +7,7 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\StoreRapatRequest;
 use App\Http\Requests\UpdateRapatRequest;
 use App\Models\Absensi;
+use App\Models\Acara;
 use App\Models\Rapat;
 use Illuminate\Http\Request;
 use Maatwebsite\Excel\Facades\Excel;
@@ -19,7 +20,7 @@ class RapatController extends Controller
      */
     public function index()
     {
-        $rapat = Rapat::latest()->paginate(6);
+        $rapat = Acara::latest()->paginate(6);
         return view('admin.rapat.index', compact('rapat'));
     }
 
@@ -36,7 +37,7 @@ class RapatController extends Controller
      */
     public function store(StoreRapatRequest $request)
     {
-        Rapat::create($request->validated());
+        Acara::create($request->validated());
         return redirect()->route('admin.rapat.index')->with('success', 'Rapat berhasil dibuat.');
     }
 
@@ -51,7 +52,7 @@ class RapatController extends Controller
     /**
      * Show the form for editing the specified resource.
      */
-    public function edit(Rapat $rapat)
+    public function edit(Acara $rapat)
     {
         return view('admin.rapat.rapat-edit', compact('rapat'));
     }
@@ -59,7 +60,7 @@ class RapatController extends Controller
     /**
      * Update the specified resource in storage.
      */
-    public function update(UpdateRapatRequest $request, Rapat $rapat)
+    public function update(UpdateRapatRequest $request, Acara $rapat)
     {
         $rapat->update($request->validated());
         return redirect()->route('admin.rapat.index')->with('success', 'Rapat berhasil diperbarui.');
@@ -68,13 +69,13 @@ class RapatController extends Controller
     /**
      * Remove the specified resource from storage.
      */
-    public function destroy(Rapat $rapat)
+    public function destroy(Acara $rapat)
     {
         $rapat->delete();
         return redirect()->route('admin.rapat.index')->with('success', 'Rapat berhasil dihapus.');
     }
 
-    public function toggleStatus(Rapat $rapat)
+    public function toggleStatus(Acara $rapat)
     {
         $rapat->status = ($rapat->status === 'aktif') ? 'nonaktif' : 'aktif';
         $rapat->save();
@@ -83,9 +84,9 @@ class RapatController extends Controller
         return response()->json(['status' => $rapat->status]);
     }
 
-    public function export(Rapat $rapat)
+    public function export(Acara $rapat)
     {
-        $fileName = 'absensi-' . Str::slug($rapat->nama_rapat) . '-' . $rapat->waktu_rapat->format('d-m-Y') . '.xlsx';
+        $fileName = 'absensi-' . Str::slug($rapat->nama_acara) . '-' . $rapat->waktu_acara->format('d-m-Y') . '.xlsx';
 
         return Excel::download(new RekapRapatExport($rapat), $fileName);
     }
@@ -94,7 +95,7 @@ class RapatController extends Controller
     {
         $query = $request->input('query');
 
-        $rapat = Rapat::where('nama_rapat', 'like', '%' . $query . '%')
+        $rapat = Acara::where('nama_rapat', 'like', '%' . $query . '%')
             ->orWhere('deskripsi', 'like', '%' . $query . '%')
             ->orWhere('waktu_rapat', 'like', '%' . $query . '%')
             ->latest()

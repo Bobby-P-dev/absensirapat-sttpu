@@ -11,17 +11,17 @@ class Absensi extends Model
 
     protected $table = 'absensi';
     protected $fillable = [
-        'rapat_id',
+        'acara_id',
         'nama_peserta',
         'divisi',
+        'email',
+        'nomor_telepon',
         'tanda_tangan',
     ];
 
-    protected $casts = [
-        'waktu_rapat' => 'datetime', // <-- TAMBAHKAN INI
-    ];
-    public function rapat()
+
+    public function acara()
     {
-        return $this->belongsTo(Rapat::class);
+        return $this->belongsTo(Acara::class);
     }
 }

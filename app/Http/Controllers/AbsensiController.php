@@ -4,12 +4,13 @@ namespace App\Http\Controllers;
 
 use App\Http\Requests\StoreAbsensiRequest;
 use App\Models\Absensi;
+use App\Models\Acara;
 use App\Models\Rapat;
 use Illuminate\Http\Request;
 
 class AbsensiController extends Controller
 {
-    public function create(Rapat $rapat)
+    public function create(Acara $rapat)
     {
         return view('absen.create-absen', \compact('rapat'));
     }

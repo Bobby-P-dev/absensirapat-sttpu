@@ -32,6 +32,21 @@
                 </div>
 
                 <div class="mb-6">
+                    <label for="email" class="block text-sm font-medium text-gray-700 mb-1">Email</label>
+                    <input type="text" name="email" id="email" class="block w-full rounded-md border-gray-300 shadow-sm" required>
+                </div>
+
+                <div class="mb-6">
+                    <label for="nomor_telepon" class="block text-sm font-medium text-gray-700 mb-1">Nomor Telepon</label>
+                    <input type="text" name="nomor_telepon" id="nomor_telepon" class="block w-full rounded-md border-gray-300 shadow-sm" required>
+                </div>
+
+                <div class="mb-6">
+                    <label for="divisi" class="block text-sm font-medium text-gray-700 mb-1">Divisi / Instansi</label>
+                    <input type="text" name="divisi" id="divisi" class="block w-full rounded-md border-gray-300 shadow-sm" required>
+                </div>
+
+                <div class="mb-6">
                     <label class="block text-sm font-medium text-gray-700 mb-1">Tanda Tangan</label>
                     <div class="wrapper border border-gray-300 rounded-md">
                         <canvas id="signature-pad" class="w-full h-48"></canvas>

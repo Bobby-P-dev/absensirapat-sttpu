@@ -2,19 +2,20 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\Rapat;
-use Illuminate\Http\Request;
+use App\Models\Acara;
 
 class HomeController extends Controller
 {
     public function index()
     {
-        $rapatHariIni = Rapat::where('status', 'aktif')
+        // PERUBAHAN DI SINI
+        $acaraHariIni = Acara::where('status', 'aktif') // <-- Diubah
             ->withCount('absensi')
-            ->whereDate('waktu_rapat', \today())
-            ->latest('waktu_rapat')
+            ->whereDate('waktu_acara', \today())
+            ->latest('waktu_acara')
             ->get();
 
-        return view('home', compact('rapatHariIni'));
+        // DAN PERUBAHAN DI SINI
+        return view('home', compact('acaraHariIni')); // <-- Diubah
     }
 }

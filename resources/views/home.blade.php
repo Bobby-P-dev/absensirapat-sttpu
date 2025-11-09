@@ -4,28 +4,27 @@
             <div class="max-w-7xl mx-auto py-8 px-4 sm:px-6 lg:px-8">
                 <div class="text-center">
                     <h1 class="text-4xl font-bold tracking-tight text-white sm:text-5xl lg:text-6xl">
-                        Absensi Rapat Online
+                        Absensi Online STTPU Jakarta
                     </h1>
                     <p class="mt-4 text-xl text-white">
-                        Jadwal rapat yang tersedia untuk hari ini,
-                        <span class="font-semibold text-indigo-600">{{ \Carbon\Carbon::now()->isoFormat('dddd, D MMMM YYYY') }}</span>.
+                        Jadwal yang tersedia untuk hari ini,
+                        <span class="font-semibold text-sky-400">{{ \Carbon\Carbon::now()->isoFormat('dddd, D MMMM YYYY') }}</span>.
                     </p>
                 </div>
             </div>
         </header>
 
-        {{-- State utama Alpine.js untuk modal dan notifikasi toast --}}
-        <main class="py-12" x-data="{ openModalForRapat: null, showToast: false, toastMessage: '' }">
-            <div class="max-w-7xl mx-auto sm:px-6 lg:px-8">
+        <main class="py-12" x-data="{ openModalForAcara: null, showToast: false, toastMessage: '' }">
+            <div class="max-w-7xl mx-auto sm:px-6 lg:px-8 flex justify-center items-center">
 
-                {{-- Grid untuk menampung semua card --}}
                 <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-8">
-                    @forelse ($rapatHariIni as $item)
-                    <div class="block group">
+
+                    @forelse ($acaraHariIni as $item)
+                    <div class="max-w-md mx-auto md:mx-0 w-full">
                         <div class="bg-white rounded-xl shadow-lg p-6 h-full flex flex-col justify-between group-hover:shadow-2xl group-hover:-translate-y-2 transition-all duration-300 ease-in-out">
                             <div>
                                 <div class="flex justify-between items-start gap-x-4 mb-4">
-                                    <h3 class="text-xl font-bold text-gray-900 leading-tight">{{ $item->nama_rapat }}</h3>
+                                    <h3 class="text-xl font-bold text-gray-900 leading-tight">{{ $item->nama_acara }}</h3>
                                     @if ($item->status == 'aktif')
                                     <span class="flex-shrink-0 px-3 py-1 text-xs font-semibold rounded-full bg-green-100 text-green-800">
                                         Aktif
@@ -44,7 +43,7 @@
                                             <path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z" />
                                             <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1 1 15 0Z" />
                                         </svg>
-                                        <span>Ruang: <span class="font-medium">{{ $item->ruang_rapat }}</span></span>
+                                        <span>Ruang: <span class="font-medium">{{ $item->ruang_acara }}</span></span>
                                     </div>
                                     <div class="flex items-center">
                                         <svg class="h-5 w-5 text-gray-400 mr-2" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-6">
@@ -55,38 +54,36 @@
                                 </div>
                             </div>
                             <div class="mt-8 flex justify-between items-center border-t border-gray-200 pt-4">
-                                <button type="button" @click="openModalForRapat = {{ json_encode($item) }}" class="px-4 py-2 bg-indigo-600 text-white text-sm font-semibold rounded-lg shadow-md hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 transition-colors">
+                                <button type="button" @click="openModalForAcara = {{ json_encode($item) }}" class="px-4 py-2 bg-indigo-600 text-white text-sm font-semibold rounded-lg shadow-md hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 transition-colors">
                                     Absen
                                 </button>
                                 <div class="text-right">
-                                    <span class="text-2xl font-bold text-indigo-600">{{ \Carbon\Carbon::parse($item->waktu_rapat)->format('H:i') }}</span>
+                                    <span class="text-2xl font-bold text-indigo-600">{{ \Carbon\Carbon::parse($item->waktu_acara)->format('H:i') }}</span>
                                     <span class="text-sm text-gray-500">WIB</span>
                                 </div>
                             </div>
                         </div>
                     </div>
                     @empty
-                    <div class="col-span-1 md:col-span-2 xl:col-span-3 bg-white rounded-lg shadow-sm p-12 text-center">
-                        <svg class="mx-auto h-12 w-12 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
-                            <path vector-effect="non-scaling-stroke" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
-                        </svg>
-                        <h3 class="mt-2 text-xl font-semibold text-gray-900">Belum Ada Jadwal</h3>
-                        <p class="mt-1 text-sm text-gray-500">Silakan kembali lagi nanti untuk melihat jadwal rapat yang tersedia.</p>
+                    <div class="col-span-1 md:col-span-2 xl:col-span-3 rounded-lg shadow-sm p-12 text-center">
+                        <h3 class="mt-2 text-xl font-semibold text-white">Belum Ada Jadwal</h3>
+                        <p class="mt-1 text-sm text-white">Silakan kembali lagi nanti untuk melihat jadwal yang tersedia.</p>
+                        <img src="{{ asset('images/empty1.svg') }}" alt="empty" class="w-64 h-64 mx-auto pt-4">
                     </div>
                     @endforelse
                 </div>
             </div>
 
-            <div x-show="openModalForRapat" x-transition:enter="ease-out duration-300" x-transition:enter-start="opacity-0" x-transition:enter-end="opacity-100" x-transition:leave="ease-in duration-200" x-transition:leave-start="opacity-100" x-transition:leave-end="opacity-0" class="fixed inset-0 bg-black/75 z-50 flex items-center justify-center p-4" style="display: none;" x-data="signatureModal()">
-                <div @click.away="!isLoading && (openModalForRapat = null)" class="bg-white rounded-2xl shadow-xl p-8 w-full max-w-2xl transform transition-all">
+            <div x-show="openModalForAcara" x-transition:enter="ease-out duration-300" x-transition:enter-start="opacity-0" x-transition:enter-end="opacity-100" x-transition:leave="ease-in duration-200" x-transition:leave-start="opacity-100" x-transition:leave-end="opacity-0" class="fixed inset-0 bg-black/75 z-50 flex items-center justify-center p-4" style="display: none;" x-data="signatureModal()">
+                <div @click.away="!isLoading && (openModalForAcara = null)" class="bg-white rounded-2xl shadow-xl p-8 w-full max-w-2xl transform transition-all">
                     <div x-show="!isSuccess" x-transition>
                         <div class="text-center mb-6">
-                            <h2 class="text-2xl font-bold text-gray-800" x-text="openModalForRapat ? openModalForRapat.nama_rapat : ''"></h2>
+                            <h2 class="text-2xl font-bold text-gray-800" x-text="openModalForAcara ? openModalForAcara.nama_acara : ''"></h2>
                             <p class="text-gray-500 mt-1">Form Absensi Peserta</p>
                         </div>
                         <form x-ref="form" @submit.prevent="submitForm()" action="{{ route('absen.store') }}" method="POST">
                             @csrf
-                            <input type="hidden" name="rapat_id" :value="openModalForRapat ? openModalForRapat.id : ''">
+                            <input type="hidden" name="acara_id" :value="openModalForAcara ? openModalForAcara.id : ''">
                             <div class="space-y-6">
                                 <div>
                                     <label for="nama_peserta_modal" class="block text-sm font-medium text-gray-700 mb-1">Nama Lengkap</label>
@@ -95,6 +92,14 @@
                                 <div>
                                     <label for="divisi_modal" class="block text-sm font-medium text-gray-700 mb-1">Divisi / Instansi</label>
                                     <input type="text" name="divisi" id="divisi_modal" class="block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500" required>
+                                </div>
+                                <div>
+                                    <label for="email_modal" class="block text-sm font-medium text-gray-700 mb-1">Email</label>
+                                    <input type="email" name="email" id="email_modal" class="block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500" required>
+                                </div>
+                                <div>
+                                    <label for="nomor_telepon_modal" class="block text-sm font-medium text-gray-700 mb-1">Nomor Telepon</label>
+                                    <input type="text" name="nomor_telepon" id="nomor_telepon_modal" class="block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500" required>
                                 </div>
                                 <div>
                                     <label class="block text-sm font-medium text-gray-700 mb-1">Tanda Tangan</label>
@@ -106,7 +111,7 @@
                                 </div>
                             </div>
                             <div class="flex items-center justify-end gap-4 mt-8">
-                                <button type="button" @click="openModalForRapat = null" class="px-4 py-2 text-sm font-medium text-gray-700 bg-gray-100 rounded-lg hover:bg-gray-200">Batal</button>
+                                <button type="button" @click="openModalForAcara = null" class="px-4 py-2 text-sm font-medium text-gray-700 bg-gray-100 rounded-lg hover:bg-gray-200">Batal</button>
                                 <button type="submit" :disabled="isLoading" class="w-36 flex justify-center items-center px-4 py-2 bg-indigo-600 text-white font-semibold rounded-lg hover:bg-indigo-700 transition-colors disabled:opacity-50">
                                     <svg x-show="isLoading" class="animate-spin -ml-1 mr-3 h-5 w-5 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
                                         <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
@@ -153,7 +158,7 @@
                 isLoading: false,
                 isSuccess: false,
                 init() {
-                    this.$watch('openModalForRapat', value => {
+                    this.$watch('openModalForAcara', value => {
                         this.$nextTick(() => {
                             this.isSuccess = false;
                             if (value) {
@@ -189,21 +194,32 @@
                             },
                             body: formData,
                         })
-                        .then(response => response.json())
+                        .then(response => {
+                            if (!response.ok) {
+                                return response.json().then(err => Promise.reject(err));
+                            }
+                            return response.json();
+                        })
                         .then(data => {
                             if (data.success) {
-                                this.openModalForRapat = null;
+                                this.openModalForAcara = null;
                                 this.toastMessage = data.message;
                                 this.showToast = true;
                                 setTimeout(() => this.showToast = false, 4000);
                                 setTimeout(() => window.location.reload(), 1000);
                             } else {
-                                alert('Terjadi kesalahan. Silakan coba lagi.');
+                                alert(data.message || 'Terjadi kesalahan. Silakan coba lagi.');
                             }
                         })
                         .catch(error => {
                             console.error('Error:', error);
-                            alert('Terjadi kesalahan koneksi.');
+                            if (error.errors) {
+                                let errorMsg = 'Terjadi kesalahan validasi:\n';
+                                errorMsg += Object.values(error.errors)[0][0];
+                                alert(errorMsg);
+                            } else {
+                                alert('Terjadi kesalahan koneksi atau server.');
+                            }
                         })
                         .finally(() => {
                             this.isLoading = false;
